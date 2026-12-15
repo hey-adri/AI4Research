@@ -18,15 +18,15 @@ Necesitas una clave personal del servicio de LLMs del CSIC. Pídela en [console.
 
 1. Entra en la [última versión publicada](https://github.com/hey-adri/AI4Research/releases/latest) y descarga el instalador de tu sistema:
    - **Windows**: `instalar-windows.bat`
-   - **Mac**: `instalar-mac.command`
-2. Ábrelo con doble clic y sigue las instrucciones. Te pedirá la clave.
+   - **Mac**: `instalar-mac.zip`. Ábrelo con doble clic: aparece `instalar-mac.command`.
+2. Abre el instalador con doble clic y sigue las instrucciones. Te pedirá la clave, salvo que ya la tengas configurada y funcione.
    - Si Windows avisa de que «protegió su PC»: **Más información → Ejecutar de todas formas**.
-   - Si el Mac no lo deja abrir: **Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente**. O pega esto en la app Terminal:
+   - Si el Mac dice que no puede verificarlo: ciérralo, ve a **Ajustes del Sistema → Privacidad y seguridad**, baja hasta «Seguridad» y pulsa **Abrir igualmente**. O pega esto en la app Terminal:
      ```bash
      bash <(curl -fsSL https://github.com/hey-adri/AI4Research/releases/latest/download/instalar-mac.command)
      ```
 
-El instalador pone OpenCode (la última versión), git (para los puntos de guardado), tu clave, las skills y los agentes. Si ya tenías una configuración de OpenCode, guarda una copia antes de cambiarla. Si algo falla, se para y deja un registro en tu carpeta de usuario: `poquito-a-poco-instalacion.log`.
+El instalador pone OpenCode (la última versión), git (para los puntos de guardado), tu clave, las skills y los agentes. Si ya tienes una clave del CSIC configurada y funciona, no toca tu configuración; si la cambia, guarda antes una copia. Si algo falla, se para y deja un registro en tu carpeta de usuario: `poquito-a-poco-instalacion.log`.
 
 ## Uso
 
