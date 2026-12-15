@@ -21,7 +21,7 @@ La llave (clave del servicio de IA del CSIC) y `~/.config/opencode/opencode.json
 
 Responde a lo que pregunte, en 3–8 líneas. Lo esencial de poquito-a-poco:
 
-- Se empieza abriendo una carpeta en OpenCode y escribiendo `@poquito-a-poco` (al teclear `@` sale un menú: se elige ahí). La primera vez prepara la carpeta y pide reabrir el proyecto.
+- Se empieza abriendo una carpeta en OpenCode y escribiendo `@poquito-a-poco` (al teclear `@` sale un menú: se elige ahí). La primera vez prepara la carpeta y pide meter los datos en `datos_originales/`.
 - Carpetas: `datos_originales/` (sus datos, nunca se modifican), `trabajo/` (el resultado en curso), `entregables/` (las versiones que el usuario aprobó: `v01`, `v02`…, cada una con su `METODOLOGIA.md`) y `_agente/` (la memoria del trabajo; mejor no tocarla).
 - Fases: entrevista (una pregunta cada vez), plan, trabajo desatendido (puede dejar el ordenador, sin que se suspenda), «HE TERMINADO. Revisemos.», revisión juntos y unas pocas propuestas de mejora.
 - Si le pide abrir una conversación nueva y pegar un texto, es el relevo: así no pierde detalle. Se hace tal cual.
@@ -51,8 +51,8 @@ Enséñalo como una lista con ✔ o ✘ y media frase en palabras llanas por lí
 Para cada ✘, de uno en uno: di qué pasa, qué harías y pregunta «¿Lo arreglo?». Espera el sí antes de cambiar nada. Reparaciones:
 
 - **Falta git** → Windows `winget install --id Git.Git -e`; Mac `xcode-select --install` (que pulse «Instalar» en la ventana que aparece). Si pide permisos de administrador que no tiene: que lo pida a informática.
-- **Falta la copia en el proyecto** → copia la carpeta `~/.config/opencode/skills/poquito-a-poco/` a `.opencode/skills/poquito-a-poco/` y su `plugin/poquito-a-poco.js` a `.opencode/plugins/`. Si solo falta el plugin, cópialo desde `.opencode/skills/poquito-a-poco/plugin/`. Después, que cierre y vuelva a abrir el proyecto.
-- **Copia desactualizada** → ejecuta, desde la carpeta del proyecto, `python ~/.config/opencode/skills/poquito-a-poco/scripts/actualizar.py` (solo actualiza hacia una versión más nueva). Si imprime `ACTUALIZADA`, punto de guardado y que cierre y vuelva a abrir el proyecto. Si imprime `ORDENADOR_ANTIGUO`, que vuelva a pasar el instalador en este ordenador.
+- **Falta la copia en el proyecto** → copia la carpeta `~/.config/opencode/skills/poquito-a-poco/` a `.opencode/skills/poquito-a-poco/` y su `plugin/poquito-a-poco.js` a `.opencode/plugins/`. Si solo falta el plugin, cópialo desde `.opencode/skills/poquito-a-poco/plugin/`. Las ayudas automáticas se cargan solas; si no, que escriba /reload y pulse Enter.
+- **Copia desactualizada** → ejecuta, desde la carpeta del proyecto, `python ~/.config/opencode/skills/poquito-a-poco/scripts/actualizar.py` (solo actualiza hacia una versión más nueva). Si imprime `ACTUALIZADA`, punto de guardado y que escriba /reload y pulse Enter. Si imprime `ORDENADOR_ANTIGUO`, que vuelva a pasar el instalador en este ordenador.
 - **Falta la skill instalada** → no la instales tú: explica que se instala volviendo a ejecutar el instalador.
 - **Faltan carpetas** → créalas vacías. `datos_originales/` solo se crea vacía; su contenido es del usuario.
 - **git roto** → renombra `.git` a `_agente/git-roto-AAAAMMDD-HHMM` (nunca lo borres), y luego `git init`, `git config user.name "poquito-a-poco"`, `git config user.email "poquito-a-poco@localhost"`, `git add -A`, `git commit -m "Punto de guardado: rehecho tras avería"`. Explícale antes que se pierde el historial de puntos de guardado, pero no el trabajo.

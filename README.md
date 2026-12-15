@@ -49,7 +49,7 @@ Si en algún momento te pide abrir una conversación nueva y pegar un texto, haz
 
 ## Actualizar
 
-Vuelve a pasar el instalador. Cada proyecto lleva su propia copia de la skill; la próxima vez que escribas `@poquito-a-poco` en un proyecto, la pone al día y te pide cerrar y volver a abrir el proyecto. Solo actualiza hacia versiones más nuevas: si abres el proyecto en otro ordenador sin actualizar, no lo estropea, solo te avisa. (Los proyectos creados antes de la versión 0.1.3 no saben actualizarse solos: escribe `@ayuda` en ellos.)
+Vuelve a pasar el instalador. Cada proyecto lleva su propia copia de la skill; la próxima vez que escribas `@poquito-a-poco` en un proyecto, la pone al día y te pide escribir `/reload`. Solo actualiza hacia versiones más nuevas: si abres el proyecto en otro ordenador sin actualizar, no lo estropea, solo te avisa. (Los proyectos creados antes de la versión 0.1.3 no saben actualizarse solos: escribe `@ayuda` en ellos.)
 
 ## Privacidad
 

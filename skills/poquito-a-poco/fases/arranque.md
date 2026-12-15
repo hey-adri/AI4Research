@@ -57,10 +57,10 @@ python ~/.config/opencode/skills/poquito-a-poco/scripts/actualizar.py
 En Windows, `~` es `%USERPROFILE%`. Según la línea que imprima:
 
 - `AL_DIA` o `SIN_INSTALAR` → sigue sin decir nada.
-- `ACTUALIZADA` → punto de guardado (`git add -A`, `git commit -m "Punto de guardado: poquito-a-poco actualizado"`) y dile al usuario: «He actualizado poquito-a-poco en este proyecto. Para que se apliquen las ayudas automáticas, cierra este proyecto en OpenCode, vuelve a abrirlo y escribe @poquito-a-poco». Espera.
+- `ACTUALIZADA` → punto de guardado (`git add -A`, `git commit -m "Punto de guardado: poquito-a-poco actualizado"`) y dile al usuario: «He actualizado poquito-a-poco en este proyecto. Escribe /reload y pulsa Enter para que se apliquen las ayudas automáticas; después vuelve a escribir @poquito-a-poco». Espera.
 - `ORDENADOR_ANTIGUO` → dile al usuario: «Este ordenador tiene una versión de poquito-a-poco más vieja que la del proyecto. Funciona igual, pero conviene volver a pasar el instalador». Sigue.
 
 ## Al terminar
 
-- Si acabas de crear la estructura: dile al usuario «He preparado la carpeta. Para activar las ayudas automáticas, cierra este proyecto en OpenCode y vuelve a abrirlo; después mete tus datos en `datos_originales` y escribe @poquito-a-poco (elígelo en el menú que aparece al teclear @)». Espera.
+- Si acabas de crear la estructura: dile al usuario «He preparado la carpeta. Mete tus datos en `datos_originales` y escribe @poquito-a-poco (elígelo en el menú que aparece al teclear @)». Espera.
 - Si no: lee `_agente/PROGRESO.md` y sigue en la fase que indica.
