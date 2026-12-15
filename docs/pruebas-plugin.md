@@ -87,3 +87,7 @@ Con la app actualizada a 2.5.1 (`cli/2.5.1-arm64/opencode-cli`), las mismas prue
 - `fases/exploracion.md`: la investigación tiene unos 10 minutos; si el buscador falla, no se busca por otros caminos y se sigue sin ella.
 
 **Prueba.** `POQUITO_TIEMPO_SUBAGENTE=1` y un subagente con 20 comandos de 10 segundos: lo bloqueó a los 70 segundos, tras 6 comandos. Devolvió su resultado una vez («se agotó el presupuesto de tiempo; quedan 14») y el orquestador no lanzó otro. ✅
+
+## Colchón de compactación al 7 % (15/12/2026)
+
+Con `compaction.buffer: "25%"` la compactación automática salta al 75 %. En la práctica, un solo turno (por ejemplo, leer un archivo largo) lleva el contexto de menos del 70 % a más del 75 %: el plugin no llega a pedir el relevo antes de que OpenCode compacte. Ahora es `"7%"` (compacta al 93 %), y queda margen entre el aviso de relevo del 70 % y la compactación, que sigue como red de seguridad.

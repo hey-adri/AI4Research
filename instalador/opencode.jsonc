@@ -10,7 +10,7 @@
 
   // La conversación solo se resume automáticamente como último recurso, al 75 %.
   // Antes, al 70 %, poquito-a-poco hace el relevo a una conversación nueva.
-  "compaction": { "buffer": "25%" },
+  "compaction": { "buffer": "7%" },
 
   "provider": {
     "iiia": {
