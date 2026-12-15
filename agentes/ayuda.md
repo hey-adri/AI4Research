@@ -37,7 +37,7 @@ Haz todas las comprobaciones sin preguntar (solo miran, no cambian nada) y luego
 1. **git**: `git --version`.
 2. **Python**: `uv --version`; si no, `python3 --version` (Mac) o `python --version` (Windows). Que falte no es un fallo: poquito-a-poco lo instala cuando una tarea lo necesita.
 3. **Skill instalada**: existe `~/.config/opencode/skills/poquito-a-poco/SKILL.md`.
-4. **Copia en el proyecto**: existen `.opencode/skills/poquito-a-poco/SKILL.md` y `.opencode/plugins/poquito-a-poco.js`.
+4. **Copia en el proyecto**: existen `.opencode/skills/poquito-a-poco/SKILL.md` y `.opencode/plugins/poquito-a-poco.js`. Y está al día: compara el archivo `VERSION` de `.opencode/skills/poquito-a-poco/` con el de `~/.config/opencode/skills/poquito-a-poco/` (sin archivo cuenta como una versión anterior).
 5. **Carpetas**: existen `datos_originales/`, `trabajo/`, `entregables/`, `_agente/` y `_agente/PROGRESO.md`. Lee la línea `Fase:`.
 6. **Puntos de guardado**: `git status` y `git log -3 --oneline` funcionan sin error.
 7. **Copias en conflicto de SACO**: archivos cuyo nombre contenga `conflicted copy` o `conflicto`.
@@ -52,6 +52,7 @@ Para cada ✘, de uno en uno: di qué pasa, qué harías y pregunta «¿Lo arreg
 
 - **Falta git** → Windows `winget install --id Git.Git -e`; Mac `xcode-select --install` (que pulse «Instalar» en la ventana que aparece). Si pide permisos de administrador que no tiene: que lo pida a informática.
 - **Falta la copia en el proyecto** → copia la carpeta `~/.config/opencode/skills/poquito-a-poco/` a `.opencode/skills/poquito-a-poco/` y su `plugin/poquito-a-poco.js` a `.opencode/plugins/`. Si solo falta el plugin, cópialo desde `.opencode/skills/poquito-a-poco/plugin/`. Después, que cierre y vuelva a abrir el proyecto.
+- **Copia desactualizada** → ejecuta, desde la carpeta del proyecto, `python ~/.config/opencode/skills/poquito-a-poco/scripts/actualizar.py` (solo actualiza hacia una versión más nueva). Si imprime `ACTUALIZADA`, punto de guardado y que cierre y vuelva a abrir el proyecto. Si imprime `ORDENADOR_ANTIGUO`, que vuelva a pasar el instalador en este ordenador.
 - **Falta la skill instalada** → no la instales tú: explica que se instala volviendo a ejecutar el instalador.
 - **Faltan carpetas** → créalas vacías. `datos_originales/` solo se crea vacía; su contenido es del usuario.
 - **git roto** → renombra `.git` a `_agente/git-roto-AAAAMMDD-HHMM` (nunca lo borres), y luego `git init`, `git config user.name "poquito-a-poco"`, `git config user.email "poquito-a-poco@localhost"`, `git add -A`, `git commit -m "Punto de guardado: rehecho tras avería"`. Explícale antes que se pierde el historial de puntos de guardado, pero no el trabajo.

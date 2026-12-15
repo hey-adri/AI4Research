@@ -11,6 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Comprobar el número de versión de cada skill
+        run: |
+          esperada="${GITHUB_REF_NAME#v}"
+          for v in skills/*/VERSION; do
+            if [ "$(tr -d '[:space:]' < "$v")" != "$esperada" ]; then
+              echo "::error::$v dice $(cat "$v") y la etiqueta es $GITHUB_REF_NAME. Cambia el archivo VERSION antes de publicar."
+              exit 1
+            fi
+          done
       - name: Empaquetar
         run: |
           mkdir -p paquete/AI4Research

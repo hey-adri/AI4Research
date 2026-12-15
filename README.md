@@ -47,6 +47,10 @@ Si en algún momento te pide abrir una conversación nueva y pegar un texto, haz
 
 ¿Dudas o algo raro? Escribe `@ayuda`.
 
+## Actualizar
+
+Vuelve a pasar el instalador. Cada proyecto lleva su propia copia de la skill; la próxima vez que escribas `@poquito-a-poco` en un proyecto, la pone al día y te pide cerrar y volver a abrir el proyecto. Solo actualiza hacia versiones más nuevas: si abres el proyecto en otro ordenador sin actualizar, no lo estropea, solo te avisa. (Los proyectos creados antes de la versión 0.1.3 no saben actualizarse solos: escribe `@ayuda` en ellos.)
+
 ## Privacidad
 
 Lo que escribes y lo que el agente lee de tus archivos se envía al servicio de LLMs del CSIC, no a un proveedor comercial. Cuando el agente busca en internet para entender un tema, sí sale fuera: por eso la skill solo busca palabras del tema, nunca contenido de tus datos.
@@ -68,7 +72,7 @@ Lo que escribes y lo que el agente lee de tus archivos se envía al servicio de 
 
 Para añadir una skill nueva, crea su carpeta en `skills/`; para un agente, su archivo en `agentes/`. Los instaladores instalan todo lo que haya.
 
-Para publicar una versión: `git tag vX.Y.Z && git push --tags`. Un flujo de GitHub Actions crea la release con `AI4Research.zip` y los dos instaladores.
+Para publicar una versión: cambia el número en `skills/*/VERSION` y luego `git tag vX.Y.Z && git push --tags`. Si el número no coincide con la etiqueta, la publicación se para. Un flujo de GitHub Actions crea la release con `AI4Research.zip` y los dos instaladores.
 
 ## Créditos
 

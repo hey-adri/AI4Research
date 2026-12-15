@@ -46,6 +46,20 @@ Así el proyecto lleva dentro su propia skill y su plugin, y funciona igual en c
 
 Busca en todo el proyecto archivos cuyo nombre contenga `conflicted copy` o `conflicto`. Si hay alguno, enséñale la lista al usuario y pregúntale cuál vale antes de seguir. Nunca los borres tú.
 
+## 5. Versión de la skill (no la primera vez)
+
+Comprueba si este ordenador tiene una versión más nueva de poquito-a-poco que la del proyecto. Desde la carpeta del proyecto, ejecuta la copia **instalada** del script (con el Python que corresponda, como en las reglas generales):
+
+```
+python ~/.config/opencode/skills/poquito-a-poco/scripts/actualizar.py
+```
+
+En Windows, `~` es `%USERPROFILE%`. Según la línea que imprima:
+
+- `AL_DIA` o `SIN_INSTALAR` → sigue sin decir nada.
+- `ACTUALIZADA` → punto de guardado (`git add -A`, `git commit -m "Punto de guardado: poquito-a-poco actualizado"`) y dile al usuario: «He actualizado poquito-a-poco en este proyecto. Para que se apliquen las ayudas automáticas, cierra este proyecto en OpenCode, vuelve a abrirlo y escribe @poquito-a-poco». Espera.
+- `ORDENADOR_ANTIGUO` → dile al usuario: «Este ordenador tiene una versión de poquito-a-poco más vieja que la del proyecto. Funciona igual, pero conviene volver a pasar el instalador». Sigue.
+
 ## Al terminar
 
 - Si acabas de crear la estructura: dile al usuario «He preparado la carpeta. Para activar las ayudas automáticas, cierra este proyecto en OpenCode y vuelve a abrirlo; después mete tus datos en `datos_originales` y escribe @poquito-a-poco (elígelo en el menú que aparece al teclear @)». Espera.
