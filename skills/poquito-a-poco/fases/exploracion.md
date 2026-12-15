@@ -20,7 +20,7 @@ Lanza a la vez un subagente por archivo (o por grupo de archivos pequeños). A c
 
 ## 3. Investigar el tema (si hace falta)
 
-Si los datos tratan de algo con vocabulario técnico o una clasificación conocida (por ejemplo, una clasificación oficial de ocupaciones), lanza un subagente que busque en internet fuentes fiables sobre el tema. En la búsqueda van solo palabras del tema; nunca frases, nombres ni cifras de los datos. Que apunte las fuentes en `_agente/exploracion/tema.md`.
+Si los datos tratan de algo con vocabulario técnico o una clasificación conocida (por ejemplo, una clasificación oficial de ocupaciones), lanza un subagente que busque en internet fuentes fiables sobre el tema. En la búsqueda van solo palabras del tema; nunca frases, nombres ni cifras de los datos. Que apunte las fuentes en `_agente/exploracion/tema.md`. Dile también que tiene unos 10 minutos y que, si el buscador da error, no busque por otros caminos (por ejemplo, descargando páginas con comandos): que lo apunte en `tema.md` y vuelva. Si vuelve sin nada, sigue sin la investigación y apúntalo en `decisiones.md`.
 
 ## 4. Resumen para ti
 

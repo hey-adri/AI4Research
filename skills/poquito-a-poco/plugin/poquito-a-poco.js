@@ -1,6 +1,6 @@
-// poquito-a-poco — plugin para OpenCode (API de plugins V2, probado con 2.4.2)
+// poquito-a-poco — plugin para OpenCode (API de plugins V2, probado con 2.4.2 y 2.5.1)
 //
-// Hace tres cosas, y solo en carpetas de proyecto que tengan `_agente/`:
+// Hace cuatro cosas, y solo en carpetas de proyecto que tengan `_agente/`:
 //   1. Aviso de contexto: antes de cada llamada al modelo calcula cuánto contexto
 //      lleva la sesión (misma fórmula que el indicador de la app: tokens de la
 //      última respuesta / límite de contexto del modelo). Al pasar el umbral
@@ -13,6 +13,11 @@
 //      resultado), primero le avisa dentro del resultado de la herramienta; si sigue,
 //      interrumpe al orquestador y le manda un mensaje, o bloquea las herramientas del
 //      subagente para que termine y devuelva su resultado.
+//   4. Tiempo máximo por subagente: si un subagente lleva más de 15 minutos con su
+//      tarea, bloquea sus herramientas para que devuelva lo que tenga. (En pruebas, un
+//      subagente de investigación al que le fallaba el buscador pasó 26 minutos y 337
+//      acciones distintas intentando buscar por otros caminos; el detector de bucles
+//      no lo ve porque ninguna acción se repite.)
 //
 // Ajustes (variables de entorno, útiles para probar):
 //   POQUITO_UMBRAL       fracción de contexto que dispara el relevo (0.70)
@@ -20,6 +25,7 @@
 //   POQUITO_CADUCIDAD    minutos sin actividad tras los que el cartel caduca (30)
 //   POQUITO_REPETICIONES acciones iguales seguidas tras las que se avisa (5)
 //   POQUITO_CORTE        acciones iguales seguidas tras las que se interrumpe (12)
+//   POQUITO_TIEMPO_SUBAGENTE minutos máximos de trabajo de un subagente (15)
 //   POQUITO_LOG=1        escribe un registro en `_agente/plugin.log`
 
 import fs from "node:fs/promises"
@@ -32,6 +38,7 @@ const CADUCIDAD_MS = Number(process.env.POQUITO_CADUCIDAD ?? 30) * 60 * 1000
 const LOG = process.env.POQUITO_LOG === "1"
 const REPETICIONES = Number(process.env.POQUITO_REPETICIONES ?? 5)
 const CORTE = Number(process.env.POQUITO_CORTE ?? 12)
+const TIEMPO_SUBAGENTE_MS = Number(process.env.POQUITO_TIEMPO_SUBAGENTE ?? 15) * 60 * 1000
 
 const EQUIPO = os.hostname()
 const PERSONA = (() => {
@@ -178,6 +185,7 @@ export default {
     await engancha(ctx.session, "prompt", async (p) => {
       if (!(await esProyecto())) return
       bloqueadas.delete(p.sessionID)
+      inicioSubagente.delete(p.sessionID)
       const aviso = await gestionarCartel(p.sessionID)
       if (!aviso) return
       p.prompt.text = `${aviso}\n\n--- Mensaje del usuario ---\n${p.prompt.text}`
@@ -252,14 +260,26 @@ export default {
       if (typeof r.output === "string") r.output = `${r.output}\n\n${aviso}`
     }
 
-    // Subagentes atrapados en un bucle: cada herramienta que intenten falla con este aviso.
-    // Se desbloquean si les llega un mensaje nuevo (el orquestador les pide algo más).
-    const bloqueadas = new Set()
+    // Subagentes bloqueados (por bucle o por tiempo): cada herramienta que intenten falla
+    // con un aviso. Se desbloquean si les llega un mensaje nuevo (el orquestador les pide algo más).
+    const MOTIVOS = {
+      bucle: `estabas en un bucle, repitiendo la misma acción`,
+      tiempo: `se te acabó el tiempo: llevas más de ${Math.round(TIEMPO_SUBAGENTE_MS / 60000)} minutos con esta tarea`,
+    }
+    const bloqueadas = new Map() // sessionID → motivo
+    const inicioSubagente = new Map() // sessionID → momento de su primera herramienta
     await engancha(ctx.tool, "execute.before", async (t) => {
-      if (!bloqueadas.has(t.sessionID)) return
-      await log("herramienta bloqueada", { sessionID: t.sessionID, tool: t.tool })
+      if (!bloqueadas.has(t.sessionID)) {
+        if (!(await esProyecto()) || (await sesionEsRaiz(t.sessionID))) return
+        const inicio = inicioSubagente.get(t.sessionID) ?? Date.now()
+        inicioSubagente.set(t.sessionID, inicio)
+        if (Date.now() - inicio <= TIEMPO_SUBAGENTE_MS) return
+        bloqueadas.set(t.sessionID, "tiempo")
+        await log("subagente sin tiempo: herramientas bloqueadas", { sessionID: t.sessionID })
+      }
+      await log("herramienta bloqueada", { sessionID: t.sessionID, tool: t.tool, motivo: bloqueadas.get(t.sessionID) })
       throw new Error(
-        `[poquito-a-poco] Herramienta bloqueada: estabas en un bucle, repitiendo la misma acción. ` +
+        `[poquito-a-poco] Herramienta bloqueada: ${MOTIVOS[bloqueadas.get(t.sessionID)]}. ` +
           `No uses más herramientas. Termina ya y devuelve tu resultado al orquestador: qué hiciste, ` +
           `qué quedó sin hacer y en qué te atascaste.`,
       )
@@ -282,7 +302,7 @@ export default {
           // Subagente: interrumpirlo hace que el orquestador lo vea «cancelado» y lance otro
           // igual (visto en pruebas). En su lugar se bloquean sus herramientas hasta que
           // devuelva su resultado: termina de forma normal.
-          bloqueadas.add(sessionID)
+          bloqueadas.set(sessionID, "bucle")
           await log("bucle en subagente: herramientas bloqueadas", { sessionID, veces })
           return
         }

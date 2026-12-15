@@ -77,3 +77,13 @@ Con la app actualizada a 2.5.1 (`cli/2.5.1-arm64/opencode-cli`), las mismas prue
 | Bucle en un subagente: herramientas bloqueadas, devuelve su resultado, sin duplicados | ✅ |
 | Skill, primer arranque: estructura, copia de skill y plugin, git y punto de guardado | ✅ |
 | `@ayuda` (con `--agent ayuda`): diagnóstico correcto de un proyecto sano (solo falta la skill global, remite al instalador) | ✅ |
+
+## Tiempo máximo por subagente (15/12/2026, OpenCode 2.5.1)
+
+**Problema observado.** Preparando la carpeta de la demo del relevo, el subagente que investiga el tema en la exploración estuvo **26 minutos y 337 acciones** sin volver. El buscador de OpenCode le daba error (HTTP 403 del proveedor) y Qwen se puso a buscar «a mano», descargando páginas con comandos. Ninguna acción se repetía, así que el detector de bucles no lo veía.
+
+**Arreglo.**
+- Plugin: si un subagente lleva más de `POQUITO_TIEMPO_SUBAGENTE` minutos (15 por defecto) desde su primera herramienta, se bloquean sus herramientas con el mismo mecanismo que en los bucles, y devuelve lo que tenga. El orquestador no tiene límite de tiempo.
+- `fases/exploracion.md`: la investigación tiene unos 10 minutos; si el buscador falla, no se busca por otros caminos y se sigue sin ella.
+
+**Prueba.** `POQUITO_TIEMPO_SUBAGENTE=1` y un subagente con 20 comandos de 10 segundos: lo bloqueó a los 70 segundos, tras 6 comandos. Devolvió su resultado una vez («se agotó el presupuesto de tiempo; quedan 14») y el orquestador no lanzó otro. ✅
