@@ -1,0 +1,33 @@
+// Configuración de OpenCode para usar la IA del CSIC (servicio de LLMs del IIIA).
+// La coloca el instalador en ~/.config/opencode/opencode.jsonc
+// (Windows: C:\Users\<tu-usuario>\.config\opencode\opencode.jsonc).
+//
+// Lo único que cambia de una persona a otra es la clave: el instalador sustituye
+// PEGA-AQUI-TU-CLAVE por la tuya. No cambies nada más.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "iiia/Qwen/Qwen3.8-Flash-Next",
+
+  // La conversación solo se resume automáticamente como último recurso, al 75 %.
+  // Antes, al 70 %, poquito-a-poco hace el relevo a una conversación nueva.
+  "compaction": { "buffer": "25%" },
+
+  "provider": {
+    "iiia": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "IA del CSIC (IIIA)",
+      "options": {
+        "baseURL": "https://llm.iiia.es/v1",
+        "apiKey": "PEGA-AQUI-TU-CLAVE"
+      },
+      "models": {
+        "Qwen/Qwen3.8-Flash-Next": {
+          "name": "Qwen3.8 Flash Next",
+          // Tamaño real de la memoria del modelo. Sin esto OpenCode supone 200 000
+          // y resume la conversación antes de tiempo (comprobado en pruebas).
+          "limit": { "context": 262144, "output": 32768 }
+        }
+      }
+    }
+  }
+}

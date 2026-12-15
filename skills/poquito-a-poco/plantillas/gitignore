@@ -1,0 +1,9 @@
+# Archivos automáticos del plugin de poquito-a-poco: cambian a cada momento.
+_agente/EN_USO.txt
+_agente/plugin.log
+# Restos de sistemas operativos y de Python
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+.venv/

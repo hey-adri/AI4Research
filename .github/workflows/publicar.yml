@@ -1,0 +1,25 @@
+# Publica una versión: al subir una etiqueta vX.Y.Z se crea la release con el paquete
+# que descargan los instaladores (AI4Research.zip) y los dos instaladores sueltos.
+name: Publicar versión
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empaquetar
+        run: |
+          mkdir -p paquete/AI4Research
+          cp -R skills agentes instalador LICENSE README.md paquete/AI4Research/
+          (cd paquete && zip -qr ../AI4Research.zip AI4Research)
+      - name: Crear la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            AI4Research.zip instalador/instalar-mac.command instalador/instalar-windows.bat \
+            --title "$GITHUB_REF_NAME" --generate-notes
