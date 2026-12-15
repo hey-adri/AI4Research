@@ -1,7 +1,8 @@
 #!/bin/bash
 # Instalador de la IA del CSIC + poquito-a-poco para Mac.
-# Doble clic en este archivo. Si el Mac no lo deja abrir: Ajustes del Sistema →
-# Privacidad y seguridad → «Abrir igualmente». O bien, pega esto en la app Terminal:
+# Se descarga dentro de instalar-mac.zip: doble clic en el zip y luego en este archivo.
+# Si el Mac no lo deja abrir: Ajustes del Sistema → Privacidad y seguridad →
+# «Abrir igualmente». O bien, pega esto en la app Terminal:
 #   bash <(curl -fsSL https://github.com/hey-adri/AI4Research/releases/latest/download/instalar-mac.command)
 #
 # Qué hace, en orden:
@@ -120,6 +121,33 @@ RAIZ="$(dirname "$(dirname "$(dirname "$SKILL_MD")")")"
 PLANTILLA="$RAIZ/instalador/opencode.jsonc"
 [ -f "$PLANTILLA" ] && [ -f "$RAIZ/agentes/ayuda.md" ] || fallo "El paquete descargado está incompleto."
 
+# Si ya hay una configuración con una clave del CSIC que funciona, no se toca.
+CONFIG_OK=""
+if [ -z "$POQUITO_CLAVE" ]; then
+  CLAVE_ACTUAL=""
+  for f in opencode.jsonc opencode.json; do
+    c="$CONFIG_DIR/$f"
+    if [ -f "$c" ] && grep -q 'llm\.iiia\.es' "$c"; then
+      CLAVE_ACTUAL="$(sed -nE 's/.*"apiKey"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' "$c" | grep -v 'PEGA-AQUI-TU-CLAVE' | head -1)"
+      [ -n "$CLAVE_ACTUAL" ] && break
+    fi
+  done
+  if [ -n "$CLAVE_ACTUAL" ]; then
+    case "$CLAVE_ACTUAL" in
+      "{"*) CONFIG_OK=1; ok "Ya tienes una clave configurada: no toco tu configuración." ;;
+      *)
+        CODIGO="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CLAVE_ACTUAL" "$SERVICIO_URL/models")"
+        if [ "$CODIGO" = 401 ] || [ "$CODIGO" = 403 ]; then
+          echo "  La clave que tienes guardada ya no funciona. Vamos a poner una nueva."
+        else
+          CONFIG_OK=1; ok "Ya tienes tu clave configurada y funciona: no toco tu configuración."
+        fi ;;
+    esac
+  fi
+  unset CLAVE_ACTUAL
+fi
+
+if [ -z "$CONFIG_OK" ]; then
 if [ -n "$POQUITO_CLAVE" ]; then
   CLAVE="$POQUITO_CLAVE"
 else
@@ -154,6 +182,7 @@ chmod 600 "$CONFIG_DIR/opencode.jsonc"
 grep -q 'PEGA-AQUI-TU-CLAVE' "$CONFIG_DIR/opencode.jsonc" && fallo "La clave no quedó guardada en la configuración."
 unset CLAVE POQUITO_CLAVE
 ok "Clave guardada en la configuración de OpenCode."
+fi
 
 # ── 4. poquito-a-poco y @ayuda ─────────────────────────────────────────────
 titulo "4 de 4 · Skills y agentes"

@@ -128,6 +128,33 @@ $Plantilla = Join-Path $Raiz 'instalador\opencode.jsonc'
 $Ayuda     = Join-Path $Raiz 'agentes\ayuda.md'
 if (-not (Test-Path $Plantilla) -or -not (Test-Path $Ayuda)) { Fallo 'El paquete descargado está incompleto.' }
 
+# Si ya hay una configuración con una clave del CSIC que funciona, no se toca.
+$ConfigOk = $false
+if (-not $env:POQUITO_CLAVE) {
+  $ClaveActual = ''
+  foreach ($f in 'opencode.jsonc', 'opencode.json') {
+    $c = Join-Path $ConfigDir $f
+    if ((Test-Path $c) -and (Select-String -Path $c -Pattern 'llm\.iiia\.es' -Quiet)) {
+      $m = [regex]::Matches([IO.File]::ReadAllText($c), '"apiKey"\s*:\s*"([^"]+)"') | Where-Object { $_.Groups[1].Value -ne 'PEGA-AQUI-TU-CLAVE' } | Select-Object -First 1
+      if ($m) { $ClaveActual = $m.Groups[1].Value; break }
+    }
+  }
+  if ($ClaveActual) {
+    if ($ClaveActual.StartsWith('{')) { $ConfigOk = $true; Ok 'Ya tienes una clave configurada: no toco tu configuración.' }
+    else {
+      $codigo = 0
+      try {
+        $r = Invoke-WebRequest -UseBasicParsing -Uri "$ServicioUrl/models" -Headers @{ Authorization = "Bearer $ClaveActual" }
+        $codigo = [int]$r.StatusCode
+      } catch { if ($_.Exception.Response) { $codigo = [int]$_.Exception.Response.StatusCode } }
+      if ($codigo -in 401, 403) { Write-Host '  La clave que tienes guardada ya no funciona. Vamos a poner una nueva.' }
+      else { $ConfigOk = $true; Ok 'Ya tienes tu clave configurada y funciona: no toco tu configuración.' }
+    }
+  }
+  $ClaveActual = $null
+}
+
+if (-not $ConfigOk) {
 if ($env:POQUITO_CLAVE) {
   $Clave = $env:POQUITO_CLAVE
 } else {
@@ -169,6 +196,7 @@ $texto = [IO.File]::ReadAllText($Plantilla).Replace('PEGA-AQUI-TU-CLAVE', $Clave
 $Clave = $null; $texto = $null; Remove-Item Env:POQUITO_CLAVE -ErrorAction SilentlyContinue
 if (Select-String -Path (Join-Path $ConfigDir 'opencode.jsonc') -Pattern 'PEGA-AQUI-TU-CLAVE' -Quiet) { Fallo 'La clave no quedó guardada en la configuración.' }
 Ok 'Clave guardada en la configuración de OpenCode.'
+}
 
 # ── 4. poquito-a-poco y @ayuda ───────────────────────────────────────────────
 Titulo '4 de 4 · Skills y agentes'
