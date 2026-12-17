@@ -29,10 +29,12 @@ jobs:
           # (un .command descargado suelto lo pierde y se cierra al hacer doble clic).
           chmod +x instalador/instalar-mac.command
           (cd instalador && zip -q ../instalar-mac.zip instalar-mac.command)
+          # Carpeta de prácticas para después de la charla.
+          zip -qr practicas.zip practicas
       - name: Crear la release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            AI4Research.zip instalar-mac.zip instalador/instalar-mac.command instalador/instalar-windows.bat \
+            AI4Research.zip instalar-mac.zip practicas.zip instalador/instalar-mac.command instalador/instalar-windows.bat \
             --title "$GITHUB_REF_NAME" --generate-notes

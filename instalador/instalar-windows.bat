@@ -107,8 +107,21 @@ if ($env:POQUITO_SIN_GIT) {
   Write-Host '  Instalando (solo para tu usuario, sin administrador)…'
   $p = Start-Process -FilePath "$Tmp\git.exe" -ArgumentList '/VERYSILENT','/NORESTART','/NOCANCEL','/SP-','/SUPPRESSMSGBOXES','/CURRENTUSER' -Wait -PassThru
   if ($p.ExitCode -ne 0) { Fallo "El instalador de git terminó con error ($($p.ExitCode)). Pide a informática que instale git." }
-  $env:Path = "$GitCmd;$env:Path"
-  if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fallo 'git parece instalado, pero no responde. Reinicia el ordenador y vuelve a ejecutar este instalador.' }
+  # Esta ventana no ve el PATH nuevo que deja el instalador de git: se recarga a mano.
+  $env:Path = "$GitCmd;" + [Environment]::GetEnvironmentVariable('Path','User') + ';' + [Environment]::GetEnvironmentVariable('Path','Machine') + ";$env:Path"
+  if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    # No es un error: git ya está; solo hace falta una ventana nueva para que se vea.
+    Write-Host ''
+    Write-Host '  ✔ git se ha instalado, pero esta ventana todavía no lo ve.' -ForegroundColor Yellow
+    Write-Host ''
+    Write-Host '  No hace falta reiniciar el ordenador. Haz esto:'
+    Write-Host '    1. Pulsa una tecla: esta ventana se cerrará.'
+    Write-Host '    2. Vuelve a abrir el instalador con doble clic.'
+    Write-Host '  Seguirá por donde iba: lo ya instalado no se repite.'
+    Stop-Transcript | Out-Null
+    Remove-Item -Recurse -Force $Tmp -ErrorAction SilentlyContinue
+    exit 0
+  }
   Ok 'git instalado.'
 }
 

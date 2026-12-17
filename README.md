@@ -47,6 +47,10 @@ Si en algún momento te pide abrir una conversación nueva y pegar un texto, haz
 
 ¿Dudas o algo raro? Escribe `@ayuda`.
 
+## Para practicar
+
+Descarga la [carpeta de prácticas](https://github.com/hey-adri/AI4Research/releases/latest/download/practicas.zip) (datos inventados). Dentro, `LEEME.txt` trae cinco ejercicios, de mirar sin tocar a un trabajo completo con `@poquito-a-poco`.
+
 ## Actualizar
 
 Vuelve a pasar el instalador. Cada proyecto lleva su propia copia de la skill; la próxima vez que escribas `@poquito-a-poco` en un proyecto, la pone al día y te pide escribir `/reload`. Solo actualiza hacia versiones más nuevas: si abres el proyecto en otro ordenador sin actualizar, no lo estropea, solo te avisa. (Los proyectos creados antes de la versión 0.1.3 no saben actualizarse solos: escribe `@ayuda` en ellos.)
@@ -68,6 +72,7 @@ Lo que escribes y lo que el agente lee de tus archivos se envía al servicio de 
 | `skills/poquito-a-poco/` | La skill: `SKILL.md`, una guía por fase, plantillas, scripts de comprobación y el plugin de OpenCode (relevo, cartel de «en uso», detector de bucles). |
 | `agentes/ayuda.md` | El agente `@ayuda`. |
 | `instalador/` | Instaladores y plantilla de configuración de OpenCode. |
+| `practicas/` | Carpeta de prácticas con datos inventados y sus ejercicios (`LEEME.txt`). Se publica como `practicas.zip`. |
 | `docs/` | Notas de las pruebas del plugin. |
 
 Para añadir una skill nueva, crea su carpeta en `skills/`; para un agente, su archivo en `agentes/`. Los instaladores instalan todo lo que haya.

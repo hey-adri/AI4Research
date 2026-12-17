@@ -1,0 +1,49 @@
+CARPETA DE PRÁCTICAS
+====================
+
+Todos los datos de esta carpeta son inventados: podéis romper lo que queráis.
+Antes, instalad OpenCode con el instalador (ver el correo o la guía).
+
+Cómo abrir una carpeta en OpenCode: abre OpenCode y elige la carpeta con
+«Abrir proyecto» (o arrástrala a la ventana).
+
+
+PARTE 1 — Abrid la carpeta «1-documentos»
+------------------------------------------
+
+Ejercicio 1. Mirar sin tocar
+  Escribid: «¿Qué documentos hay en esta carpeta? Resúmeme cada uno en una frase.»
+  Solo lee: no cambia nada.
+
+Ejercicio 2. Plan antes que acción
+  Cambiad el modo a «plan» (abajo, junto al modelo) y escribid:
+  «Renombra las actas poniendo delante su fecha, con el formato 2026-05-12.»
+  Os explicará qué haría, sin hacerlo. Si os convence, cambiad a «build» y
+  decidle: «Hazlo.»
+
+Ejercicio 3. Juntar información de varios archivos
+  «Haz una tabla con los acuerdos de todas las actas: acta, acuerdo y responsable.
+  Guárdala en acuerdos.csv.»
+  Abrid el archivo y comprobad un par de acuerdos contra las actas. ¿Acertó?
+
+Ejercicio 4. Ver la memoria del agente
+  Fijaos en el indicador de contexto (abajo) y escribid:
+  «Lee entera memoria-anual.txt y resúmela en diez puntos.»
+  Mirad cuánto sube. Recordad: por encima del 70 %, conversación nueva.
+
+
+PARTE 2 — Abrid la carpeta «2-codificar»
+-----------------------------------------
+
+Ejercicio 5. Un trabajo completo con @poquito-a-poco
+  Escribid @poquito-a-poco, elegidlo en el menú y pulsad Enter.
+  La primera vez prepara la carpeta y os pide meter los datos en
+  «datos_originales»: moved ahí respuestas-transporte.csv y volved a escribir
+  @poquito-a-poco.
+  Contestad a la entrevista (por ejemplo: «agrupa las respuestas en categorías
+  sobre qué mejorarían del transporte»), dejad que trabaje y revisad el
+  resultado cuando diga «HE TERMINADO. Revisemos.»
+
+
+¿Algo no va? Escribid @ayuda en el chat.
+Recordad: vosotros decidís y revisáis; el agente ejecuta y se comprueba.
