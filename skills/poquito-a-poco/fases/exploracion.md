@@ -22,8 +22,26 @@ Lanza a la vez un subagente por archivo (o por grupo de archivos pequeños). A c
 
 Si los datos tratan de algo con vocabulario técnico o una clasificación conocida (por ejemplo, una clasificación oficial de ocupaciones), lanza un subagente que busque en internet fuentes fiables sobre el tema. En la búsqueda van solo palabras del tema; nunca frases, nombres ni cifras de los datos. Que apunte las fuentes en `_agente/exploracion/tema.md`. Dile también que tiene unos 10 minutos y que, si el buscador da error, no busque por otros caminos (por ejemplo, descargando páginas con comandos): que lo apunte en `tema.md` y vuelva. Si vuelve sin nada, sigue sin la investigación y apúntalo en `decisiones.md`.
 
-## 4. Resumen para ti
+## 4. Datos públicos (si ayudan)
 
-Escribe `_agente/exploracion.md`: qué hay, cuánto, qué parece pedir el trabajo, qué está poco claro y las preguntas que harás en la entrevista. Este es el archivo que se relee en conversaciones futuras; los resúmenes por archivo quedan como detalle.
+Hay fuentes de datos públicos españoles que el agente puede consultar directamente (INE, Eurostat, BOE, Congreso, presupuestos, ayuntamientos, alquiler…). Para ver el catálogo:
+
+```
+uv run python .opencode/skills/poquito-a-poco/scripts/fuentes.py lista
+```
+
+Añade una fuente solo si vas a usarla en un paso concreto de este trabajo (por ejemplo, la ley del BOE que hay que citar en la metodología, o la población del INE para un cálculo que pide el encargo). «Podría servir de contexto» no basta. Como mucho tres:
+
+```
+uv run python .opencode/skills/poquito-a-poco/scripts/fuentes.py añadir <nombre> [<nombre>…]
+```
+
+Si dice `AÑADIDAS`, apúntalo en `_agente/decisiones.md` (qué fuente y en qué paso la usarás) y díselo al usuario así: «He añadido a este proyecto <fuentes>, de datos públicos, para <para qué>. Escribe /reload y pulsa Enter para activarlas; después vuelve a escribir @poquito-a-poco». Espera. Si dice `YA ESTABAN`, sigue.
+
+Si ninguna encaja, no añadas nada. Las reglas para usarlas están en `SKILL.md`.
+
+## 5. Resumen para ti
+
+Escribe `_agente/exploracion.md`: qué hay, cuánto, qué fuentes de datos públicos tiene el proyecto, qué parece pedir el trabajo, qué está poco claro y las preguntas que harás en la entrevista. Este es el archivo que se relee en conversaciones futuras; los resúmenes por archivo quedan como detalle.
 
 Cuéntale al usuario lo que has visto en 3–5 líneas, sin tecnicismos, y pasa a la entrevista.

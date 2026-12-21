@@ -59,6 +59,8 @@ Vuelve a pasar el instalador. Cada proyecto lleva su propia copia de la skill; l
 
 Lo que escribes y lo que el agente lee de tus archivos se envía al servicio de LLMs del CSIC, no a un proveedor comercial. Cuando el agente busca en internet para entender un tema, sí sale fuera: por eso la skill solo busca palabras del tema, nunca contenido de tus datos.
 
+Si el encargo se beneficia de **datos públicos españoles** (INE, Eurostat, BOE, Congreso, presupuestos, ayuntamientos, precio del alquiler…), `@poquito-a-poco` añade al proyecto la fuente que haga falta, te avisa y te pide escribir `/reload`. Vienen de [reforma-digital.es](https://reforma-digital.es/developers/mcp), un proyecto independiente y experimental, no oficial: en las consultas van solo palabras del tema y en los resultados se cita la fuente original.
+
 ## Lo que conviene saber
 
 - El modelo puede equivocarse, y a veces con mucha seguridad. Por eso la skill comprueba con scripts todo lo que se puede contar, y el informe final separa lo **verificado** de lo **NO verificado**.

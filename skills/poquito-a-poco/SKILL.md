@@ -41,4 +41,5 @@ Al terminar cada paso, actualiza la línea `Fase:` de `_agente/PROGRESO.md`. Es 
 - Cada archivo de `trabajo/` tiene un único dueño por tanda: dos subagentes nunca escriben en el mismo archivo.
 - Una decisión del usuario se apunta en `_agente/decisiones.md` en cuanto se toma; un término nuevo, en `_agente/glosario.md`.
 - Buscar en internet está permitido para entender el tema; en la búsqueda van solo palabras del tema, nunca contenido de los datos.
+- Fuentes de datos públicos (las de `scripts/fuentes.py`): en la consulta van solo palabras del tema, igual que en internet. En lo que entregues, cita la fuente original (INE, BOE…), no el intermediario. Si una falla dos veces seguidas, no insistas: apúntalo en `_agente/decisiones.md` y sigue sin ella.
 - `_agente/EN_USO.txt` y `_agente/plugin.log` los gestiona el plugin; déjalos como están.

@@ -29,6 +29,7 @@ Responde a lo que pregunte, en 3–8 líneas. Lo esencial de poquito-a-poco:
 - Si `@poquito-a-poco` no aparece en el menú, la skill no está instalada: hay que volver a ejecutar el instalador.
 - Puntos de guardado: cada paso aceptado queda guardado y se puede volver atrás.
 - Trabajar en la misma carpeta desde dos ordenadores a la vez puede estropear archivos en SACO: el cartel de «en uso» avisa.
+- Fuentes de datos públicos: si el encargo se beneficia de datos del INE, BOE, Eurostat, presupuestos, etc., poquito-a-poco las añade al proyecto (en `opencode.jsonc` de la carpeta), avisa y pide escribir /reload. Son de un proyecto independiente (reforma-digital.es), no oficial: se cita siempre la fuente original. Para quitarlas, basta borrar su entrada de ese archivo y escribir /reload.
 
 ## Diagnosticar
 
@@ -43,6 +44,7 @@ Haz todas las comprobaciones sin preguntar (solo miran, no cambian nada) y luego
 7. **Copias en conflicto de SACO**: archivos cuyo nombre contenga `conflicted copy` o `conflicto`.
 8. **Cartel de «en uso»**: lee `_agente/EN_USO.txt` (equipo, persona, última actividad). Si es de otro ordenador y de hace menos de 30 minutos, es un aviso importante.
 9. **`.gitignore`** contiene `_agente/EN_USO.txt` y `_agente/plugin.log`.
+10. **Fuentes de datos públicos**: `uv run python .opencode/skills/poquito-a-poco/scripts/fuentes.py activas` (o con `python3`/`python`). Ninguna no es un fallo.
 
 Enséñalo como una lista con ✔ o ✘ y media frase en palabras llanas por línea, más la fase en la que está el proyecto.
 
